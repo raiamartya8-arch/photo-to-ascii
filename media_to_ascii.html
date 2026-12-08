@@ -26,6 +26,7 @@ canvas{display:block}
   <label class="mut">Detail <input id="detail" type="range" min="60" max="220" value="130"></label>
   <label class="mut"><input id="sound" type="checkbox"> Sound</label>
   <button id="pause">Pause</button>
+  <button id="download">Download</button>
   <span id="mode" class="mut"></span>
 </div>
 <div id="stage">
@@ -42,6 +43,7 @@ const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
 const stage=document.getElementById("stage"), hint=document.getElementById("hint");
 const detailEl=document.getElementById("detail"), modeEl=document.getElementById("mode");
 const pauseBtn=document.getElementById("pause"), soundEl=document.getElementById("sound");
+const downloadBtn= document.getElementById("download");
 
 let mode=null;                       // "image" | "video"
 let IMG=null, PK=null, BL=null, scene=null;     // image mode
@@ -238,10 +240,21 @@ pauseBtn.addEventListener("click",()=>{
     if(paused){startT+=performance.now()-pausedAt;paused=false;pauseBtn.textContent="Pause"}
     else{paused=true;pausedAt=performance.now();pauseBtn.textContent="Play"}
   }
+downloadBtn.addEventListener("click",()=>{
+  if(!mode){
+    alert("please add an image/video");
+    return;
+  }
+  const link= document.createElement("a");
+  link.download="ascii-art.png";
+  link.href=cv.toDataURL("IMG/PNG");
+  link.click();
 });
 ["dragenter","dragover"].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();stage.classList.add("drag")}));
 ["dragleave","drop"].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();stage.classList.remove("drag")}));
 stage.addEventListener("drop",e=>openFile(e.dataTransfer.files[0]));
+
+
 </script>
 </body>
 </html>
