@@ -241,16 +241,16 @@ pauseBtn.addEventListener("click",()=>{
     else{paused=true;pausedAt=performance.now();pauseBtn.textContent="Play"}
   }
 });
-// downloadBtn.addEventListener("click",()=>{
-//   if(!mode){
-//     alert("please add an image/video");
-//     return;
-//   }
-//   const link= document.createElement("a");
-//   link.download="ascii-art.png";
-//   link.href=cv.toDataURL("IMG/PNG");
-//   link.click();
-// });
+downloadBtn.addEventListener("click",()=>{
+  if(!mode){
+    alert("please add an image/video");
+    return;
+  }
+  const link= document.createElement("a");
+  link.download="ascii-art.png";
+  link.href=cv.toDataURL("IMG/PNG");
+  link.click();
+});
 ["dragenter","dragover"].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();stage.classList.add("drag")}));
 ["dragleave","drop"].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();stage.classList.remove("drag")}));
 stage.addEventListener("drop",e=>openFile(e.dataTransfer.files[0]));
