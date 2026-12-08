@@ -240,6 +240,7 @@ pauseBtn.addEventListener("click",()=>{
     if(paused){startT+=performance.now()-pausedAt;paused=false;pauseBtn.textContent="Pause"}
     else{paused=true;pausedAt=performance.now();pauseBtn.textContent="Play"}
   }
+});
 downloadBtn.addEventListener("click",()=>{
   if(!mode){
     alert("please add an image/video");
